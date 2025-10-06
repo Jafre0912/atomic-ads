@@ -1,10 +1,9 @@
-// src/services/analyticsService.js
 const db = require('../models/db');
 
 class AnalyticsService {
   getSystemWideMetrics() {
     const totalAlertsCreated = db.alerts.length;
-    let totalDelivered = 0; // This is tricky to track without a delivery log, so we'll simplify.
+    let totalDelivered = 0; 
     let totalRead = 0;
     let totalSnoozed = 0;
 

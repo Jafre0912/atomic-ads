@@ -1,13 +1,10 @@
-// src/controllers/adminController.js
 const AlertService = require('../services/alertService');
 
 exports.createAlert = (req, res) => {
-  // In a real app, add validation for the request body
   const alertData = req.body;
   const newAlert = AlertService.createAlert(alertData);
   res.status(201).json(newAlert);
 };
-// src/controllers/adminController.js (add this function)
 const AnalyticsService = require('../services/analyticsService');
 
 exports.getAnalytics = (req, res) => {

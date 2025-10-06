@@ -1,4 +1,3 @@
-// src/services/alertService.js
 const db = require('../models/db');
 
 class AlertService {
@@ -19,7 +18,6 @@ class AlertService {
 
   getAllAlerts(filters = {}) {
     let filteredAlerts = [...db.alerts];
-    // Apply filters if provided (e.g., status, severity)
     if (filters.status) {
         filteredAlerts = filteredAlerts.filter(a => a.status === filters.status);
     }

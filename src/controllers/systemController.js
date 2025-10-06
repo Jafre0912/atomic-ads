@@ -1,4 +1,3 @@
-// src/controllers/systemController.js
 const AlertService = require('../services/alertService');
 const UserPreferenceService = require('../services/userPreferenceService');
 const NotificationService = require('../services/notificationService');
@@ -11,11 +10,10 @@ exports.triggerReminders = (req, res) => {
   let notificationsSent = 0;
 
   activeAlerts.forEach(alert => {
-    // Check if alert is within its start/expiry window
     const startTime = new Date(alert.startTime);
     const expiryTime = new Date(alert.expiryTime);
     if (now < startTime || now > expiryTime) {
-      return; // Skip if not in active window
+      return; 
     }
 
     const targetUsers = AlertService.getTargetUsersForAlert(alert);

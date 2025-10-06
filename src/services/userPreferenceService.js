@@ -1,4 +1,3 @@
-// src/services/userPreferenceService.js
 const db = require('../models/db');
 
 class UserPreferenceService {

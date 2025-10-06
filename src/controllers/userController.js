@@ -1,4 +1,3 @@
-// src/controllers/userController.js
 const AlertService = require('../services/alertService');
 const UserPreferenceService = require('../services/userPreferenceService');
 
@@ -6,7 +5,6 @@ exports.getUserAlerts = (req, res) => {
   const userId = parseInt(req.params.userId, 10);
   const allAlerts = AlertService.getAllAlerts({ status: 'active' });
 
-  // Filter alerts based on user visibility
   const userAlerts = allAlerts.filter(alert => {
     const targetUsers = AlertService.getTargetUsersForAlert(alert);
     return targetUsers.some(user => user.id === userId);
